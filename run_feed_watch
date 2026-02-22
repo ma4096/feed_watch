@@ -1,0 +1,6 @@
+docker compose up -d
+
+source .venv/bin/activate && python feed_watch
+
+# The upper command terminates when somethin is detected
+docker compose down

@@ -1,0 +1,26 @@
+services:
+  ollama:
+    volumes:
+      - ${PWD}/ollama:/root/.ollama
+    ports:
+      - 11434:11434
+    container_name: ollama
+    image: ollama/ollama
+    #entrypoint: ["ollama", "serve", "&&", "ollama", "run", "mistral"]
+    #command: ["CMD", "sh", "-c", "echo 'Hi'"]
+    #["ollama", "run", "mistral"]
+    post_start:
+      - command: ["ollama", "run", "mistral"]
+
+  #feed_watch:
+  #  build: 
+  #    context: ./feed_watch
+  #  volumes:
+  #    - /tmp/.X11-unix:/tmp/.X11-unix
+  #    - ${PWD}/feed_watch/feed_cache:/app/feed_cache
+  #  environment:
+  #    - DISPLAY=${DISPLAY}
+  #  network_mode: host
+
+volumes:
+    ollama:

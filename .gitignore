@@ -1,0 +1,6 @@
+.venv
+__pycache__
+**/feed_cache/*
+ollama
+dockerfile
+**/config/*
