@@ -1,7 +1,9 @@
 from feed_watch import FeedWatch
 from alert import Alert
+from telegram_bot import Bot
 
 import os
+import dotenv
 import time
 import sys
 import json
@@ -9,6 +11,8 @@ import argparse
 from PyQt5.QtWidgets import QApplication
 
 def main():
+
+    dotenv.load_dotenv()
 
     parser = argparse.ArgumentParser(
         prog="FeedWatch",
@@ -29,6 +33,7 @@ def main():
         topic=config["topic"], 
         feeds=config["feeds"]
     )
+    bot = Bot()
 
     print(f"Starting to look for {topic_announce}")
 
@@ -42,6 +47,11 @@ def main():
         if len(positives) > 0:
             print(f"Matches found for topic '{topic}'!")
             print(positives)
+
+            # telegram bot message
+            s = "\n".join([f'{news['content']} ({news['link']})' for news in positives])
+            #s = "[Hello World](https://www.tuhh.de)"
+            bot.send_alert(s)
 
             # show qt window            
             app = QApplication(sys.argv)
